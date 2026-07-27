@@ -16,7 +16,7 @@ export default function ProductCreate() {
     type: "",
     title: "",
     slug: "",
-    Gallery: null,
+    file_url: null,
     price: "",
     category: "",
     subcategory_id: "",
@@ -78,7 +78,7 @@ export default function ProductCreate() {
   const handleGalleryChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      setFormData((prev) => ({ ...prev, Gallery: file }));
+      setFormData((prev) => ({ ...prev, file_url: file }));
     }
   };
 
@@ -136,7 +136,7 @@ export default function ProductCreate() {
         {
           orgz_id: orgzId || ORGZ_ID,
           name: formData.name,
-          file_id: fileURL,
+          file_url: fileURL,
           held_at: formData.held_at,
           orgz_program_id: formData.orgz_program_id || null,
           description: formData.description,
@@ -146,7 +146,7 @@ export default function ProductCreate() {
 
       if (error) throw error;
       toast.success("Gallery created successfully!");
-      navigate("/admin/Galleries");
+      navigate("/admin/galleries");
 
     } catch (error) {
       toast.error("Failed to create gallery: " + error.message);
@@ -214,13 +214,27 @@ export default function ProductCreate() {
                         onChange={handleGalleryChange}
                         className="border-0 px-3 py-3 placeholder-blueGray-300 text-blueGray-600 bg-white rounded text-sm shadow focus:outline-none focus:ring w-full"
                       />
-                      {formData.gallery && (
+                      {formData.file_url && (
                         <img
-                          src={URL.createObjectURL(formData.gallery)}
+                          src={URL.createObjectURL(formData.file_url)}
                           alt="Preview"
                           className="mt-2 w-32 h-32 object-cover rounded"
                         />
                       )}
+                    </div>
+
+                    <div className="relative w-full mb-3">
+                      <label className="block uppercase text-blueGray-600 text-xs font-bold mb-2">
+                        Diadakan Pada *
+                      </label>
+                      <input
+                        type="date"
+                        className="border-0 px-3 py-3 placeholder-blueGray-300 text-blueGray-600 bg-white rounded text-sm shadow focus:outline-none focus:ring w-full"
+                        placeholder="Gallery name"
+                        value={formData.held_at}
+                        onChange={(e) => handleInputChange("held_at", e.target.value)}
+                        required
+                      />
                     </div>
 
                     <div className="relative w-full mb-3">
@@ -238,7 +252,7 @@ export default function ProductCreate() {
                   </div>
                 </div>
 
-                <hr className="mt-6 border-b-1 border-blueGray-300" />
+                <hr className="mt-6 border-b-1 border-blueGray-300" />p
                 <div className="flex justify-end mt-6">
                   <button
                     type="submit"

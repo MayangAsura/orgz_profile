@@ -16,7 +16,7 @@ export default function Profile() {
   const {userInfo, userEmail, orgzId} = useSelector(state => state.authReducer)
   const [users, setUsers] = useState({full_name: '', email: '', password: '', phone_number: '', job: '', avatar: '', is_active: false})
 
-  const username = 'admin-rqa@gmail.com'
+  // const username = 'admin-rqa@gmail.com'
 
   useEffect(() => {
     getUsers()
@@ -29,7 +29,8 @@ export default function Profile() {
     const { data: orgz_users, error } = await supabase
                                   .from('orgz_users')
                                   .select('*')
-                                  .eq('email', username || userEmail)
+                                  .eq('orgz_id', ORGZ_ID)
+                                  // .eq('email', username || userEmail)
                                   .eq('is_active', true)
                                   .is('deleted_at', null)
                                   .single()
@@ -72,7 +73,7 @@ export default function Profile() {
         console.log(data.publicUrl)
 
         setUsers({...users, [attr]: data.publicUrl})
-        
+
       }else{
         setUsers({...users, [attr]: value})
       }
@@ -85,7 +86,8 @@ export default function Profile() {
         const { data: orgz_users, error } = await supabase
                                     .from('orgz_users')
                                     .update({...users, updated_at: new Date().toISOString(), updated_by: Id})
-                                    .eq('email', username)
+                                    .eq('orgz_id', ORGZ_ID)
+                                    // .eq('email', username)
                                     .eq('is_active', true)
                                     .is('deleted_at', null)
                                     .single()

@@ -11,9 +11,6 @@ let datas
 
 // const [datas, setDatas] = useState([])
 
-export const getData = async () => {
-
-
 	const { data: products, error } = await supabase
 									.from('orgz_products')
 									.select('id,type,title,slug,thumbnail,price,views,rating,subcategory_id,promote_text,description,orgz_subcategory(name, code)')
@@ -35,8 +32,7 @@ export const getData = async () => {
 
 	console.log('types', types)
 
-	return (
-		{
+ 	export const data = {
 			Type: {
 			values: datas.map(product => product.type),
 			classNames: (value) =>
@@ -133,6 +129,4 @@ export const getData = async () => {
 
 			}
 
-	)
 
-};

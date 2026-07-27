@@ -131,6 +131,7 @@ export default function FormalProgramCreate() {
         subcategory_id: form.subcategory_id || null,
         orgz_program_id: form.orgz_program_id || null,
         description: form.description,
+        orgz_id: ORGZ_ID,
         created_by: Id,
       };
 

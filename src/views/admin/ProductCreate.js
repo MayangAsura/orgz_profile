@@ -23,6 +23,7 @@ export default function ProductCreate() {
     orgz_program_id: "",
     promote_text: [],
     description: "",
+    location: ""
   });
   const [categories, setCategories] = useState([
     {
@@ -145,6 +146,7 @@ export default function ProductCreate() {
           orgz_program_id: formData.orgz_program_id || null,
           promote_text: formData.promote_text.filter(Boolean),
           description: formData.description,
+          location: formData.location,
           created_by: Id,
         },
       ]);
@@ -354,6 +356,33 @@ export default function ProductCreate() {
                         placeholder="Product description..."
                         value={formData.description}
                         onChange={(e) => handleInputChange("description", e.target.value)}
+                      />
+                    </div>
+
+                    <div className="relative w-full mb-3">
+                      <label className="block uppercase text-blueGray-600 text-xs font-bold mb-2">
+                        Judul *
+                      </label>
+                      <input
+                        type="text"
+                        className="border-0 px-3 py-3 placeholder-blueGray-300 text-blueGray-600 bg-white rounded text-sm shadow focus:outline-none focus:ring w-full"
+                        placeholder="Product title"
+                        value={formData.title}
+                        onChange={(e) => handleInputChange("title", e.target.value)}
+                        required
+                      />
+                    </div>
+
+                    <div className="relative w-full mb-3">
+                      <label className="block uppercase text-blueGray-600 text-xs font-bold mb-2">
+                        Location
+                      </label>
+                      <input
+                        type="text"
+                        className="border-0 px-3 py-3 placeholder-blueGray-300 text-blueGray-600 bg-white rounded text-sm shadow focus:outline-none focus:ring w-full"
+                        placeholder="Product Location"
+                        value={formData.location}
+                        onChange={(e) => handleInputChange("location", e.target.value)}
                       />
                     </div>
                   </div>

@@ -4,6 +4,7 @@ import supabase from "../../configs/supabase";
 // import { ColumnData } from "../types";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
+import { formatCurrency } from "utils/formatCurrency";
 
 const ORGZ_ID = process.env.REACT_APP_ORGZ_ID
 
@@ -12,14 +13,14 @@ let datas = []
 
 const { data: orgz_formal_programs, error } = await supabase
 									.from('orgz_formal_programs')
-									.select('id,title,slug,thumbnail,price,views,rating,subcategory_id,promote_text,description, orgz_subcategory(name, code)')
+									.select('id,title,slug,thumbnail,price,views,rating,subcategory_id,promote_text,description, orgz_subcategory(name, code), orgz_programs(title)')
 									.eq('orgz_id', ORGZ_ID)
 									.is('deleted_at', null)
 
 if(orgz_formal_programs && orgz_formal_programs.length > 0){
 	console.log('formal_programs--', orgz_formal_programs)
 
-	datas = orgz_formal_programs.map(product => {return {id: product.id, type: product.type, title: product.title, slug: product.slug, thumbnail: product.thumbnail, price: product.price, views: product.views, rating:product.rating, subcategory_id: product.subcategory_id, subcategory_code: product.orgz_subcategory?.code, subcategory_name: product.orgz_subcategory?.name}})
+	datas = orgz_formal_programs.map(product => {return {id: product.id, type: product.type, title: product.title, slug: product.slug, thumbnail: product.thumbnail, price: product.price, views: product.views, rating:product.rating, subcategory_id: product.subcategory_id, subcategory_code: product.orgz_subcategory?.code, subcategory_name: product.orgz_subcategory?.name, program_title: product.orgz_programs.title}})
 
 	console.log('formal_programs-', datas)
 }else{
@@ -51,6 +52,19 @@ export const data= {
 	// },
 	Price: {
 		values: datas.map(product => product.price),
+		renderValue: (value) => {
+			if (typeof value === "number") {
+				return (
+					<div className={`font-medium ${value > 8000 ? "text-green-400" : "text-red-400"}`}>
+						{formatCurrency(value, 'IDR')}
+					</div>
+				);
+			}
+			return value;
+		},
+	},
+	Program: {
+		values: datas.map(product => product.program_title),
 		renderValue: (value) => {
 			if (typeof value === "number") {
 				return (

@@ -6,24 +6,19 @@ import { useState, useEffect } from "react";
 import CardTable from "../../components/Cards/CardTable.js";
 import Datatable from "../../components/Tables/Datatables.js"
 import NewDataTable from "../../components/Tables/NewDatatables";
-import { getData } from "../../utils/datas/products.js";
+import { data } from "../../utils/datas/products.js";
 import { toast } from "react-toastify";
 
 export default function Products() {
-  const [datas, setDatas] = useState([])
+  const [datas, setDatas] = useState(data)
   const [error, setError] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
 
   useEffect(() => {
 
-    const data = getData()
+    console.log('products', datas)
 
-    if(data){
-      setDatas(data)
-    }
-    console.log('products', data, datas)
-
-  },[getData()])
+  },[])
   return (
     <>
       <div className="flex flex-wrap">

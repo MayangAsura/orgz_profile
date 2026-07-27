@@ -168,6 +168,9 @@ const NewDataTable = ({
 				case 'formal-programs':
 					navigate('/admin/formal-programs/add')
 					break;
+				case 'galleries':
+					navigate('/admin/galleries/add')
+					break;
 				case 'transactions':
 					// navigate('/transactions/add')
 					break;
