@@ -29,7 +29,7 @@ export default function Footer({programRef, classRef, testimonialRef, handleNavi
             <div className="w-full lg:w-6/12 px-4 mb-2">
               <h4 className="text-3xl font-semibold">Rumah Qur’an Al Ayman</h4>
               <h5 className="text-lg mt-0 mb-2 text-blueGray-600">
-                Media pembelajaran Ilmu Syar'i Khusus Muslimah dan Anak-Anak.
+                Media pembelajaran ilmu syar'i khusus muslimah dan anak-Anak.
               </h5>
               <div className="mt-6 lg:mb-0 mb-6">
                 <button
