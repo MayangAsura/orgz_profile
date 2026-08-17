@@ -580,8 +580,8 @@ export default function Landing() {
 
                         {
                           availableClass.map( (className, index) => (
-                            <div className="lg:pt-12 pt-6 w-full md:w-4/12 px-4 text-center">
-                            <div key={index} className="relative flex flex-col min-w-0 p-5 break-words bg-white w-full mb-8 shadow-lg rounded-lg">
+                            <div key={index} className="lg:pt-12 pt-6 w-full md:w-4/12 px-4 text-center">
+                            <div className="relative flex flex-col min-w-0 p-5 break-words bg-white w-full mb-8 shadow-lg rounded-lg">
                               <BlockInTextCard
                                 tag={className.title}
                                 text={

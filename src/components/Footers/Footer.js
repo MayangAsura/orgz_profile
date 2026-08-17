@@ -150,7 +150,7 @@ export default function Footer({programRef, classRef, testimonialRef, handleNavi
                         className="text-blueGray-600 hover:text-blueGray-800 font-semibold block pb-2 text-sm"
                         href={`${BASE_URL}/opened-classes?type=paid`}
                       >
-                        Kelas Premiun
+                        Kelas Premium
                       </a>
                     </li>
                     <li>

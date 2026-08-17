@@ -57,15 +57,17 @@
     <!-- Midtrans Integration -->
 
     <!-- <script src="https://app.midtrans.com/snap/snap.js"></script> -->
+     <!-- script-src 'self' https://app.sandbox.midtrans.com/snap/snap.js 'unsafe-inline' 'unsafe-eval'; -->
     <script
       type="text/javascript"
+      nonce="${nonce}"
       src="https://app.sandbox.midtrans.com/snap/snap.js"
       data-client-key="Mid-client-k-V28NbqZ7YJnaWJ"
     ></script>
 
   </head>
   <body class="text-blueGray-700 antialiased">
-    <script src="../node_modules/preline/dist/preline.js"></script>
+    <!-- <script src="../node_modules/preline/dist/preline.js"></script> -->
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <!--

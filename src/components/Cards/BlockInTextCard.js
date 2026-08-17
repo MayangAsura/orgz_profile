@@ -32,7 +32,7 @@ const BlockInTextCard = ({ slug, tag, text, runningText, description, type, crea
         <hr className="border-neutral-700" />
       </div>
       <div className="info flex flex-col">
-        <p className="flex justify-between items-center text-center text-md my-2">
+        <div className="flex justify-between items-center text-center text-md my-2">
           <div className="flex items-center">
             {[0, 1, 2, 3, 4].map((rat) => (
               <StarIcon
@@ -48,7 +48,7 @@ const BlockInTextCard = ({ slug, tag, text, runningText, description, type, crea
             </div>
             <span className="flex items-center text-center p-1 px-3 ml-1 text-xs border rounded-full bg-green-400 border-gray-600">{type?.toUpperCase()}</span>
 
-          </p>
+          </div>
 
         <div className="flex items-center justify-end">
         </div>

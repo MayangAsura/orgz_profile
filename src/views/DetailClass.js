@@ -88,7 +88,7 @@ const availableClass = [
         ],
         images: [
             {
-            src: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-secondary-product-shot.jpg',
+            src: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/Talaqqi.png',
             alt: 'Two each of gray, white, and black shirts laying flat.',
             },
             {
@@ -204,7 +204,8 @@ const availableClass = [
         ],
         images: [
             {
-            src: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-secondary-product-shot.jpg',
+            src: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/Talaqqi.png',
+            // src: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-secondary-product-shot.jpg',
             alt: 'Two each of gray, white, and black shirts laying flat.',
             },
             {
@@ -260,7 +261,7 @@ const availableClass = [
         ],
         images: [
             {
-            src: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-secondary-product-shot.jpg',
+            src: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/Talaqqi.png',
             alt: 'Two each of gray, white, and black shirts laying flat.',
             },
             {
