@@ -7,6 +7,7 @@ import Footer from '../components/Footers/Footer'
 import MultiTextInput from '../components/Texts/MultiText.js'
 import { CheckCircleIcon, TrashIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { FaRegCircleXmark} from 'react-icons/fa6'
+import DOMPurify from 'dompurify'
 import axios from 'axios'
 import supabase from '../configs/supabase'
 import { toast } from 'react-toastify'
@@ -74,6 +75,74 @@ const product = {
 const reviews = { href: '#', average: 4, totalCount: 117 }
 
 const availableClass = [
+    {
+        title: "KELAS KHUSUS QOIDAH NURONIYAH",
+        slug: 'tilawah-dan-tadabbur-al-quran-1256',
+        type: 'Remaja dan Anak-Anak',
+        description: "⁠Metode Qoidah Nuroniyah adalah salah satu metode pembelajaran Al Qur'an yang ditekankan untuk pemula. Metode ini tidak mengedepankan kecepatan tetapi lebih kepada penguasaan tajwid sejak awal."
+        // . /nPERSYARATAN: /n
+    // •⁠ ⁠Muslimah usia diatas 15 tahun ⁠Mendapat izin dari suami/orangtua
+//   ⁠Pemula dalam bacaan Al Qur'an
+// •⁠  ⁠Bersedia mematuhi peraturan Lembaga
+// •⁠  ⁠Menyelesaikan pembelajaran sampai selesai
+// •⁠  ⁠Memiliki aplikasi zoom
+// •⁠  ⁠Tidak untuk coba-coba
+,
+        price: '15000',
+        href: '#',
+        breadcrumbs: [
+            { id: 1, name: 'Men', href: '#' },
+            { id: 2, name: 'Men', href: '#' },
+            { id: 3, name: 'Clothing', href: '#' },
+        ],
+        images: [
+            {
+            src: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/Talaqqi.png',
+            alt: 'Two each of gray, white, and black shirts laying flat.',
+            },
+            {
+            src: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-tertiary-product-shot-01.jpg',
+            alt: 'Model wearing plain black basic tee.',
+            },
+            {
+            src: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-tertiary-product-shot-02.jpg',
+            alt: 'Model wearing plain gray basic tee.',
+            },
+            {
+            src: 'https://tailwindcss.com/plus-assets/img/ecommerce-images/product-page-02-featured-product-shot.jpg',
+            alt: 'Model wearing plain white basic tee.',
+            },
+        ],
+        colors: [
+            { id: 'white', name: 'White', classes: 'bg-white checked:outline-gray-400' },
+            { id: 'gray', name: 'Gray', classes: 'bg-gray-200 checked:outline-gray-400' },
+            { id: 'black', name: 'Black', classes: 'bg-gray-900 checked:outline-gray-900' },
+        ],
+        packets: [
+            { name: 'Satu Orang', code:'1p', is_stock: true, additional_amount: 0 },
+            { name: 'Berdua', code:'2p', is_stock: true, additional_amount: -5000 },
+            { name: 'Kelompok berLima', code:'5p', is_stock: true, additional_amount: -8000 },
+            // { name: 'XS', is_stock: true },
+            // { name: 'S', is_stock: true },
+            // { name: 'M', is_stock: true },
+            // { name: 'L', is_stock: true },
+            // { name: 'XL', is_stock: true },
+            // { name: '2XL', is_stock: true },
+            // { name: '3XL', is_stock: true },
+        ],
+        // description:
+        //     'Kelas At Tibyan Jilid 1 adalah kelas ',
+            // The Basic Tee 6-Pack allows you to fully express your vibrant personality with three grayscale options. Feeling adventurous? Put on a heather gray tee. Want to be a trendsetter? Try our exclusive colorway: "Black". Need to add an extra pop of color to your outfit? Our white tee has you covered.The Basic Tee 6-Pack allows you to fully express your vibrant personality with three grayscale options. Feeling adventurous? Put on a heather gray tee. Want to be a trendsetter? Try our exclusive colorway: "Black". Need to add an extra pop of color to your outfit? Our white tee has you covered.
+        highlights: [
+            'Kelas Materi Terstruktur',
+            'Menggunakan Kitab At Tibyan',
+            'Pertemuan tiga kali per pekan',
+            'Online via zoom',
+            // 'Ultra-soft 100% cotton',
+        ],
+        details:
+            'Bersama Al Ustadzah Reza Hafidzhahullah',
+        promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
     {
         title: "Tilawah dan Tadabbur Al Qur'an",
         slug: 'tilawah-dan-tadabbur-al-quran-1256',
@@ -329,13 +398,13 @@ export default function DetailClass() {
     const location = useLocation()
     const id = useParams().id
     // const id = location.pathname.split("/")[2]
-    const [class_data, setClassData] = useState(product)
+    const [class_data, setClassData] = useState([])
     const [order_data, setOrderData] = useState({})
     const [modal_open, setModalOpen] = useState(false)
     const [form_order, setFormOrder] = useState({
         names: [],
         phone_number: '',
-        packet: class_data?.packets[0].code,
+        packet: class_data?.packets?.length > 0? class_data?.packets[0].code : '1p' ,
         promo_code: '',
         discount: '',
         total_price: class_data?.price,
@@ -356,9 +425,10 @@ export default function DetailClass() {
     useEffect(() => {
         console.log('id', id)
         if(id){
-            const data = availableClass.filter(i =>  i.slug == id)[0]
-            console.log(data)
-            setClassData(data)
+            // const data = availableClass.filter(i =>  i.slug == id)[0]
+            getProduct(id)
+            console.log(class_data)
+            // setClassData(data)
         }
         // if(modal_open)
         // console.log(modal_open)
@@ -373,24 +443,25 @@ export default function DetailClass() {
         // const new_names = form_order.names.map([name,key] => )
         console.log(form_order.names.join(", "))
 
-        // getProduct()
-
     }, [id, class_data, form_order.names, form_order.packet, name])
 
-    const getProduct = async () => {
+    const getProduct = async (id) => {
         try {
 
             const {orgz_products, error } = await supabase.from('orgz_products')
                                                 .select('*, orgz_product_packets(orgz_packets(code, name, is_stock))')
-                                                .eq('id', id)
+                                                .eq('slug', id)
                                                 .eq('orgz_id', ORGZ_ID)
-                                                .is('orgz_program_packets.deleted_at', null)
-                                                .is('orgz_program_packets.orgz_packets.deleted_at', null)
+                                                .is('orgz_product_packets.deleted_at', null)
+                                                .is('orgz_product_packets.orgz_packets.deleted_at', null)
                                                 .is('deleted_at', null)
 
 
             if(orgz_products.length > 0 ){
+
                 setClassData(orgz_products[0])
+
+                console.log('class_data', class_data)
             }
 
         } catch (error) {
@@ -612,8 +683,8 @@ export default function DetailClass() {
                 className="row-span-2 aspect-[3/4] size-full rounded-lg object-cover max-lg:hidden"
             /> */}
             <img
-                alt={class_data.images[0].alt}
-                src={class_data.images[0].src}
+                // alt={class_data.thumbnail}
+                src={class_data.thumbnail}
                 className="w-full size-full rounded-lg object-cover max-lg:hidden"
                 // col-start-2 aspect-[3/2]
             />
@@ -703,7 +774,7 @@ export default function DetailClass() {
 
                     <fieldset aria-label="Choose a size" className="mt-4">
                         <div className="grid grid-cols-4 gap-3">
-                            {class_data.packets.length >0 && class_data.packets.map((packet) => (
+                            {class_data?.packets?.length > 0 && class_data?.packets.map((packet) => (
                             <label
                                 key={packet.code}
                                 aria-label={packet.name}
@@ -711,7 +782,7 @@ export default function DetailClass() {
                             >
                                 <input
                                     defaultValue={packet.code}
-                                    defaultChecked={packet === class_data?.[0]}
+                                    defaultChecked={packet === class_data?.packets[0]}
                                     name="packet"
                                     type="radio"
                                     disabled={!packet.is_stock}
@@ -827,7 +898,7 @@ export default function DetailClass() {
                     disabled={form_order.packet === ''}
 
                 >
-                    Daftar via Admin
+                    Daftar Sekarang
                 </button>
                 </form>
             </div>
@@ -840,7 +911,7 @@ export default function DetailClass() {
                                 Paket
                             </p>
                             <p className='text-sm font-bold'>
-                                {class_data.packets.find(packet => packet.code === form_order.packet)?.name}
+                                {class_data.packets?.find(packet => packet.code === form_order.packet)?.name}
                             </p>
                     </div>
                 </div>
@@ -972,9 +1043,11 @@ export default function DetailClass() {
                 <div>
                 <h3 className="sr-only">Description</h3>
 
-                <div className="space-y-6">
-                    <p className="text-base text-gray-900">{class_data?.description}</p>
-                </div>
+                    <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(class_data?.description) }} />;
+
+                    {/* <div className="space-y-6">
+                        <p className="text-base text-gray-900">{class_data?.description}</p>
+                    </div> */}
                 </div>
 
                 <div className="mt-10">
@@ -982,7 +1055,7 @@ export default function DetailClass() {
 
                 <div className="mt-4">
                     <ul role="list" className="list-disc space-y-2 pl-4 text-sm">
-                    {class_data?.highlights.map((highlight) => (
+                    {class_data?.highlights?.map((highlight) => (
                         <li key={highlight} className="text-gray-400">
                         <span className="text-gray-600">{highlight}</span>
                         </li>

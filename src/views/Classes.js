@@ -99,6 +99,14 @@ function classNames(...classes) {
 }
 
 const availableClass = [
+  {title: "Tilawah dan Tadabbur Al Qur'an", slug:'tilawah-dan-tadabbur-al-quran-1256', subcategory_id: 'abcde123', type: 'anak-anak', thumbnails: '', description: "Metode Qoidah Nuroniyah adalah salah satu metode pembelajaran Al Qur'an yang ditekankan untuk pemula. Metode ini tidak mengedepankan kecepatan tetapi lebih kepada penguasaan tajwid sejak awal. /nPERSYARATAN: ⁠Muslimah usia diatas 15 tahun"
+// •⁠  ⁠Mendapat izin dari suami/orangtua
+// •⁠  ⁠Pemula dalam bacaan Al Qur'an
+// •⁠  ⁠Bersedia mematuhi peraturan Lembaga
+// •⁠  ⁠Menyelesaikan pembelajaran sampai selesai
+// •⁠  ⁠Memiliki aplikasi zoom
+// •⁠  ⁠Tidak untuk coba-coba
+, rating: 4, created_at: new Date().toISOString(), views: 12, price: 15000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
   {title: "Tilawah dan Tadabbur Al Qur'an", slug:'tilawah-dan-tadabbur-al-quran-1256', subcategory_id: 'abcde123', type: 'anak-anak', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 12, price: 15000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
   {title: "Tadrib & Ahkam Tajwid", slug:'tadrib-tadabbur-ahkam-tajwid-1257', subcategory_id: 'abcde124', type: 'dewasa', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 20, price: 0, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
   {title: "Aisar", slug:'aisar', subcategory_id: 'abcde125', type: 'remaja', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 5, created_at: new Date().toISOString(), views: 25, price: 250000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
