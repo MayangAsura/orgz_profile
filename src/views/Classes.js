@@ -19,6 +19,9 @@ import Navbar from '../components/Navbars/AuthNavbar'
 import BlockInTextCard from '../components/Cards/BlockInTextCard'
 import Footer from '../components/Footers/Footer'
 
+import { formatDate } from 'utils/formatIndonesiaDate'
+
+
 const sortOptions = [
   { name: 'Terpopuler', href: '#', current: true, ordered: 'most-popular'},
   { name: 'Rating Terbaik', href: '#', current: false, ordered: 'best-rating' },
@@ -29,6 +32,7 @@ const sortOptions = [
   // { name: 'Price: Low to High', href: '#', current: false },
   // { name: 'Price: High to Low', href: '#', current: false },
 ]
+
 const subCategories = [
   { name: "Tashih dan Tilawah Al Qur'an", href: '#', id: 'abcde123' },
   { name: "Tahfidz Al Qur'an", href: '#', id: 'abcde124' },
@@ -98,20 +102,26 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(' ')
 }
 
+// const availableClass = [
+//   {title: "Tilawah dan Tadabbur Al Qur'an", slug:'tilawah-dan-tadabbur-al-quran-1256', subcategory_id: 'abcde123', type: 'anak-anak', thumbnails: '', description: "Metode Qoidah Nuroniyah adalah salah satu metode pembelajaran Al Qur'an yang ditekankan untuk pemula. Metode ini tidak mengedepankan kecepatan tetapi lebih kepada penguasaan tajwid sejak awal. /nPERSYARATAN: ⁠Muslimah usia diatas 15 tahun"
+// // •⁠  ⁠Mendapat izin dari suami/orangtua
+// // •⁠  ⁠Pemula dalam bacaan Al Qur'an
+// // •⁠  ⁠Bersedia mematuhi peraturan Lembaga
+// // •⁠  ⁠Menyelesaikan pembelajaran sampai selesai
+// // •⁠  ⁠Memiliki aplikasi zoom
+// // •⁠  ⁠Tidak untuk coba-coba
+// , rating: 4, created_at: new Date().toISOString(), views: 12, price: 15000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+//   {title: "Tilawah dan Tadabbur Al Qur'an", slug:'tilawah-dan-tadabbur-al-quran-1256', subcategory_id: 'abcde123', type: 'anak-anak', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 12, price: 15000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+//   {title: "Tadrib & Ahkam Tajwid", slug:'tadrib-tadabbur-ahkam-tajwid-1257', subcategory_id: 'abcde124', type: 'dewasa', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 20, price: 0, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+//   {title: "Aisar", slug:'aisar', subcategory_id: 'abcde125', type: 'remaja', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 5, created_at: new Date().toISOString(), views: 25, price: 250000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+//   {title: "Daurah/Kajian Ilmu Syar'i", slug: 'daurah-kajian-ilmu-syari', subcategory_id: 'abcde126',type: 'dewasa', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 5, price: 300000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+//   // {title: "T", type: 'Remaja dan Anak-Anak', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+// ]
+
 const availableClass = [
-  {title: "Tilawah dan Tadabbur Al Qur'an", slug:'tilawah-dan-tadabbur-al-quran-1256', subcategory_id: 'abcde123', type: 'anak-anak', thumbnails: '', description: "Metode Qoidah Nuroniyah adalah salah satu metode pembelajaran Al Qur'an yang ditekankan untuk pemula. Metode ini tidak mengedepankan kecepatan tetapi lebih kepada penguasaan tajwid sejak awal. /nPERSYARATAN: ⁠Muslimah usia diatas 15 tahun"
-// •⁠  ⁠Mendapat izin dari suami/orangtua
-// •⁠  ⁠Pemula dalam bacaan Al Qur'an
-// •⁠  ⁠Bersedia mematuhi peraturan Lembaga
-// •⁠  ⁠Menyelesaikan pembelajaran sampai selesai
-// •⁠  ⁠Memiliki aplikasi zoom
-// •⁠  ⁠Tidak untuk coba-coba
-, rating: 4, created_at: new Date().toISOString(), views: 12, price: 15000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
-  {title: "Tilawah dan Tadabbur Al Qur'an", slug:'tilawah-dan-tadabbur-al-quran-1256', subcategory_id: 'abcde123', type: 'anak-anak', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 12, price: 15000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
-  {title: "Tadrib & Ahkam Tajwid", slug:'tadrib-tadabbur-ahkam-tajwid-1257', subcategory_id: 'abcde124', type: 'dewasa', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 20, price: 0, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
-  {title: "Aisar", slug:'aisar', subcategory_id: 'abcde125', type: 'remaja', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 5, created_at: new Date().toISOString(), views: 25, price: 250000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
-  {title: "Daurah/Kajian Ilmu Syar'i", slug: 'daurah-kajian-ilmu-syari', subcategory_id: 'abcde126',type: 'dewasa', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 5, price: 300000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
-  // {title: "T", type: 'Remaja dan Anak-Anak', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+  {title: "Daurah Bedah Hukum Tajwid Part 2 : Kaidah Ghoribul Qur'an (Bacaan Gharib dalam Al Qur'an)", slug:`daurah-bedah-hukum-tajwid-part-2-:-kaidah-ghoribul-qur'an-(bacaan-gharib-dalam-al-qur'an)`, subcategory_id: '05660552-2764-4ecd-859b-9a3dbe7964aa', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738677.pnghttps://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738877.png', description: "Pemateri : 🎙 Ustadzah Rabiatul Adawiah, S.Pd., C.P.S حفظها الله, ⁠Pewaris sanad Qiraah Hafs 'an Ashim, ⁠Pewaris sanad matan Tuhfatul Athfal dan kitab mutun ilmiyyah lainnya, ⁠Pengajar berpengalaman di ± 7 lembaga Al-Qur'an online & offline, ⁠Pemateri aktif pada dauroh Al-Qur'an dan pelatihan public speaking muslimah", rating: 4, created_at: formatDate('2026-11-26 14:19:00.018405+00'), views: 20, price: 35000, promoteText: ["Muslimah usia diatas 15 tahun", "Mendapat izin dari suami/orangtua", "Pemula dalam bacaan Al Qur'an", "Materi sistematis", "Menyelesaikan pembelajaran sampai selesai", "Memiliki aplikasi zoom", "Tidak untuk coba-coba"]},
+  {title: "KELAS KHUSUS QOIDAH NURONIYAH", slug:'kelas-khusus-qoidah-nuroniyah', subcategory_id: '83c62071-ab45-4e85-80c2-ce875f37f1f9', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738677.png', description: "Metode Qoidah Nuroniyah adalah salah satu metode pembelajaran Al Qur'an yang ditekankan untuk pemula. Metode ini tidak mengedepankan kecepatan tetapi lebih kepada penguasaan tajwid sejak awal.", rating: 4, created_at: formatDate('2026-11-26 14:19:00.018405+00'), views: 20, price: 125000, promoteText: ["Muslimah usia diatas 15 tahun", "Mendapat izin dari suami/orangtua", "Pemula dalam bacaan Al Qur'an", "Materi sistematis", "Menyelesaikan pembelajaran sampai selesai", "Memiliki aplikasi zoom", "Tidak untuk coba-coba"]},
+  {title: `"Daurah Parenting : Remaja Butuh Didengar "Membangun Komunikasi yang Menguatkan, bukan Menghakimi"`, slug:'daurah-parenting-remaja-butuh-didengar', subcategory_id: 'dd52a298-033f-42a9-ab4a-d11a9c8f537c', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738876.png', description: "Bersama Pemateri : 🎙 Kak Yogi Kusprayogi, M.Psi, Psikolog, ⁠Psikolog Klinis, ⁠Founder Usamah Edu, ⁠Yayasan Anak Muslim Ceria", rating: 4, created_at: formatDate('2026-11-27 18:09:16.5557+00'), views: 20, price: 35000, promoteText: ["✨ Sertifikat Elektronik"," ✨ Rekaman Materi","✨ Ilmu Yang Bermanfaat","✨ Ukhuwah Islamiyah","🔺Diskon 5k untuk Alumni seluruh dauroh RQA 🔺"]},
 ]
 
 export default function Classes() {

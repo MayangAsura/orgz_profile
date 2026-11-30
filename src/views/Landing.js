@@ -30,11 +30,13 @@ import CardTestimonial from "../components/Cards/CardTestimonial";
 import ProductCard from "../components/Cards/ProductCard";
 import OrderHitory from "./customers/OrderHistory";
 import HoverFormalProgramCard from "../components/Cards/HoverFormalProgramCard";
+import { data } from "utils/datas/client/products.js";
 import supabase from "../configs/supabase.js";
 
 import { toast } from "react-toastify";
+import { formatDate } from "utils/formatIndonesiaDate.js";
 
-const ORGZ_ID = import.meta.env.REACT_APP_ORGZ_ID
+const ORGZ_ID = process.env.REACT_APP_ORGZ_ID
 
 const programs = [
   {featured_image: "https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/programs/af8361e6-11ff-4800-b996-f2d567a7e56d/1.png", title: "Tashih Tilawah Al Qur'an", description: "Program perbaikan bacaan Al Qur'an khusus Muslimah dan Anak-Anak"},
@@ -68,7 +70,11 @@ const testimonials = [
 // ]
 
 const availableClass = [
-  {title: "Tadrib & Ahkam Tajwid", slug:'tadrib-tadabbur-ahkam-tajwid-1257', subcategory_id: 'abcde124', type: 'dewasa', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 20, price: 300000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+  {title: "Daurah Bedah Hukum Tajwid Part 2 : Kaidah Ghoribul Qur'an (Bacaan Gharib dalam Al Qur'an)", slug:`daurah-bedah-hukum-tajwid-part-2-:-kaidah-ghoribul-qur'an-(bacaan-gharib-dalam-al-qur'an)`, subcategory_id: '05660552-2764-4ecd-859b-9a3dbe7964aa', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738677.pnghttps://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738877.png', description: "Pemateri : 🎙 Ustadzah Rabiatul Adawiah, S.Pd., C.P.S حفظها الله, ⁠Pewaris sanad Qiraah Hafs 'an Ashim, ⁠Pewaris sanad matan Tuhfatul Athfal dan kitab mutun ilmiyyah lainnya, ⁠Pengajar berpengalaman di ± 7 lembaga Al-Qur'an online & offline, ⁠Pemateri aktif pada dauroh Al-Qur'an dan pelatihan public speaking muslimah", rating: 4, created_at: formatDate('2026-11-26 14:19:00.018405+00'), views: 20, price: 35000, promoteText: ["Muslimah usia diatas 15 tahun", "Mendapat izin dari suami/orangtua", "Pemula dalam bacaan Al Qur'an", "Materi sistematis", "Menyelesaikan pembelajaran sampai selesai", "Memiliki aplikasi zoom", "Tidak untuk coba-coba"]},
+  {title: "KELAS KHUSUS QOIDAH NURONIYAH", slug:'kelas-khusus-qoidah-nuroniyah', subcategory_id: '83c62071-ab45-4e85-80c2-ce875f37f1f9', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738677.png', description: "Metode Qoidah Nuroniyah adalah salah satu metode pembelajaran Al Qur'an yang ditekankan untuk pemula. Metode ini tidak mengedepankan kecepatan tetapi lebih kepada penguasaan tajwid sejak awal.", rating: 4, created_at: formatDate('2026-11-26 14:19:00.018405+00'), views: 20, price: 125000, promoteText: ["Muslimah usia diatas 15 tahun", "Mendapat izin dari suami/orangtua", "Pemula dalam bacaan Al Qur'an", "Materi sistematis", "Menyelesaikan pembelajaran sampai selesai", "Memiliki aplikasi zoom", "Tidak untuk coba-coba"]},
+  {title: `"Daurah Parenting : Remaja Butuh Didengar "Membangun Komunikasi yang Menguatkan, bukan Menghakimi"`, slug:'daurah-parenting-remaja-butuh-didengar', subcategory_id: 'dd52a298-033f-42a9-ab4a-d11a9c8f537c', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738876.png', description: "Bersama Pemateri : 🎙 Kak Yogi Kusprayogi, M.Psi, Psikolog, ⁠Psikolog Klinis, ⁠Founder Usamah Edu, ⁠Yayasan Anak Muslim Ceria", rating: 4, created_at: formatDate('2026-11-27 18:09:16.5557+00'), views: 20, price: 35000, promoteText: ["✨ Sertifikat Elektronik"," ✨ Rekaman Materi","✨ Ilmu Yang Bermanfaat","✨ Ukhuwah Islamiyah","🔺Diskon 5k untuk Alumni seluruh dauroh RQA 🔺"]},
+  // {title: "Tadrib & Ahkam Tajwid", slug:'tadrib-tadabbur-ahkam-tajwid-1257', subcategory_id: 'abcde124', type: 'dewasa', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 20, price: 300000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
+  // {title: "Tadrib & Ahkam Tajwid", slug:'tadrib-tadabbur-ahkam-tajwid-1257', subcategory_id: 'abcde124', type: 'dewasa', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 20, price: 300000, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
 ]
 // const availableClass = [
 //   {title: "Tilawah dan Tadabbur Al Qur'an", slug:'tilawah-dan-tadabbur-al-quran-1256', subcategory_id: 'abcde123', type: 'anak-anak', thumbnails: '', description: "Jadwal: Selasa, 12.30 wib bersama ustadzah pengampu Ustadzah Reza Hafidzahullah", rating: 4, created_at: new Date().toISOString(), views: 12, price: 0, promoteText: ["Sisa Kuota 16 Thalibah", "Hanya tersedia 3 Kelas untuk program Tahsin", "Kelas Interaktif", "Materi sistematis"]},
@@ -87,7 +93,7 @@ const availableClass = [
 
 export default function Landing() {
   const navigate = useNavigate()
-  const [products, setProducts] = useState([])
+  const [products, setProducts] = useState(availableClass)
   const [formalPrograms, setFormalPrograms] = useState([])
   const programRef = useRef(null)
   const testimonialRef = useRef(null)
@@ -95,6 +101,7 @@ export default function Landing() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
+
     if (testimonials.length > 1) {
       const interval = setInterval(() => {
         handleNextSlide();
@@ -103,22 +110,47 @@ export default function Landing() {
       return () => clearInterval(interval);
     }
 
-    getProducts()
 
     console.log('products', currentSlide)
 
-  }, [currentSlide, testimonials.length, products]);
+  }, [currentSlide, testimonials.length]);
+
+  useEffect(() => {
+
+    // getProducts()
+
+    console.log('products:', products)
+
+  }, [])
+
+
 
   const getProducts = async () => {
     try {
 
-      const {orgz_products, error} = await supabase.from("orgz_products")
+      // let { data: orgz_products_, error } = await supabase
+      //                                     .from('orgz_products')
+      //                                     .select('*')
+
+      const {data: orgz_products, error} = await supabase.from("orgz_products")
                                           .select('*')
                                           .eq('orgz_id', ORGZ_ID)
                                           .is('deleted_at', null)
+                                          .limit(6)
+
+      // setProducts(orgz_products)
+
+      // console.log('orgz_products', orgz_products)
+
+      // console.log('products', products)
 
       if(orgz_products.length > 0){
+
+        console.log('masuk')
+
         setProducts(orgz_products)
+
+        console.log('products', products)
       }
 
     } catch (error) {
@@ -579,7 +611,7 @@ export default function Landing() {
                   <div className="flex flex-wrap">
 
                         {
-                          availableClass.map( (className, index) => (
+                          products?.length > 0 && products.map( (className, index) => (
                             <div key={index} className="lg:pt-12 pt-6 w-full md:w-4/12 px-4 text-center">
                             <div className="relative flex flex-col min-w-0 p-5 break-words bg-white w-full mb-8 shadow-lg rounded-lg">
                               <BlockInTextCard

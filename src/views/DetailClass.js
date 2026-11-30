@@ -72,9 +72,34 @@ const product = {
     'Bersama Al Ustadzah Reza Hafidzhahullah',
     // The 6-Pack includes two black, two white, and two heather gray Basic Tees. Sign up for our subscription service and be the first to get new, exciting colors, like our upcoming "Charcoal Gray" limited release.
 }
-const reviews = { href: '#', average: 4, totalCount: 117 }
 
 const availableClass = [
+  {title: "Daurah Bedah Hukum Tajwid Part 2 : Kaidah Ghoribul Qur'an (Bacaan Gharib dalam Al Qur'an)", slug:`daurah-bedah-hukum-tajwid-part-2-:-kaidah-ghoribul-qur'an-(bacaan-gharib-dalam-al-qur'an)`, subcategory_id: '05660552-2764-4ecd-859b-9a3dbe7964aa', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738677.pnghttps://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738877.png', description: "Pemateri : 🎙 Ustadzah Rabiatul Adawiah, S.Pd., C.P.S حفظها الله, ⁠Pewaris sanad Qiraah Hafs 'an Ashim, ⁠Pewaris sanad matan Tuhfatul Athfal dan kitab mutun ilmiyyah lainnya, ⁠Pengajar berpengalaman di ± 7 lembaga Al-Qur'an online & offline, ⁠Pemateri aktif pada dauroh Al-Qur'an dan pelatihan public speaking muslimah", rating: 4, created_at: formatDate('2026-11-26 14:19:00.018405+00'), views: 20, price: 35000, promoteText: ["Muslimah usia diatas 15 tahun", "Mendapat izin dari suami/orangtua", "Pemula dalam bacaan Al Qur'an", "Materi sistematis", "Menyelesaikan pembelajaran sampai selesai", "Memiliki aplikasi zoom", "Tidak untuk coba-coba"],
+    packets: [
+            { name: 'Satu Orang', code:'1p', is_stock: true, additional_amount: 0 },
+            { name: 'Berdua', code:'2p', is_stock: true, additional_amount: -5000 },
+            { name: 'Kelompok berLima', code:'5p', is_stock: true, additional_amount: -8000 },
+        ]
+  },
+  {title: "KELAS KHUSUS QOIDAH NURONIYAH", slug:'kelas-khusus-qoidah-nuroniyah', subcategory_id: '83c62071-ab45-4e85-80c2-ce875f37f1f9', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738677.png', description: "Metode Qoidah Nuroniyah adalah salah satu metode pembelajaran Al Qur'an yang ditekankan untuk pemula. Metode ini tidak mengedepankan kecepatan tetapi lebih kepada penguasaan tajwid sejak awal.", rating: 4, created_at: formatDate('2026-11-26 14:19:00.018405+00'), views: 20, price: 125000, promoteText: ["Muslimah usia diatas 15 tahun", "Mendapat izin dari suami/orangtua", "Pemula dalam bacaan Al Qur'an", "Materi sistematis", "Menyelesaikan pembelajaran sampai selesai", "Memiliki aplikasi zoom", "Tidak untuk coba-coba"],
+    packets: [
+            { name: 'Satu Orang', code:'1p', is_stock: true, additional_amount: 0 },
+            { name: 'Berdua', code:'2p', is_stock: true, additional_amount: -5000 },
+            { name: 'Kelompok berLima', code:'5p', is_stock: true, additional_amount: -8000 },
+        ]
+  },
+  {title: `"Daurah Parenting : Remaja Butuh Didengar "Membangun Komunikasi yang Menguatkan, bukan Menghakimi"`, slug:'daurah-parenting-remaja-butuh-didengar', subcategory_id: 'dd52a298-033f-42a9-ab4a-d11a9c8f537c', type: 'dewasa', thumbnails: 'https://dqninibrhfyreiclhile.supabase.co/storage/v1/object/public/backpage/products/af8361e6-11ff-4800-b996-f2d567a7e56d-1795702738876.png', description: "Bersama Pemateri : 🎙 Kak Yogi Kusprayogi, M.Psi, Psikolog, ⁠Psikolog Klinis, ⁠Founder Usamah Edu, ⁠Yayasan Anak Muslim Ceria", rating: 4, created_at: formatDate('2026-11-27 18:09:16.5557+00'), views: 20, price: 35000, promoteText: ["✨ Sertifikat Elektronik"," ✨ Rekaman Materi","✨ Ilmu Yang Bermanfaat","✨ Ukhuwah Islamiyah","🔺Diskon 5k untuk Alumni seluruh dauroh RQA 🔺"],
+    packets: [
+            { name: 'Satu Orang', code:'1p', is_stock: true, additional_amount: 0 },
+            { name: 'Berdua', code:'2p', is_stock: true, additional_amount: -5000 },
+            { name: 'Kelompok berLima', code:'5p', is_stock: true, additional_amount: -8000 },
+        ]
+  },
+]
+
+const reviews = { href: '#', average: 4, totalCount: 117 }
+
+const _availableClass = [
     {
         title: "KELAS KHUSUS QOIDAH NURONIYAH",
         slug: 'tilawah-dan-tadabbur-al-quran-1256',
@@ -406,7 +431,7 @@ export default function DetailClass() {
         phone_number: '',
         packet: class_data?.packets?.length > 0? class_data?.packets[0].code : '1p' ,
         promo_code: '',
-        discount: '',
+        discount: 0,
         total_price: class_data?.price,
         class_name: class_data?.name,
         class_id: id,
@@ -425,10 +450,10 @@ export default function DetailClass() {
     useEffect(() => {
         console.log('id', id)
         if(id){
-            // const data = availableClass.filter(i =>  i.slug == id)[0]
-            getProduct(id)
+            const data = availableClass.filter(i =>  i.slug == id)[0]
+            // getProduct(id)
+            setClassData(data)
             console.log(class_data)
-            // setClassData(data)
         }
         // if(modal_open)
         // console.log(modal_open)
@@ -567,7 +592,7 @@ export default function DetailClass() {
         form_order.names.push(name)
 
         const data = {
-            total_price: form_order.total_price,
+            total_price: form_order.total_price || class_data.price,
             participants: form_order.names,
             phone_number: form_order.phone_number,
             class_name: form_order.class_name,
@@ -684,7 +709,7 @@ export default function DetailClass() {
             /> */}
             <img
                 // alt={class_data.thumbnail}
-                src={class_data.thumbnail}
+                src={class_data.thumbnails}
                 className="w-full size-full rounded-lg object-cover max-lg:hidden"
                 // col-start-2 aspect-[3/2]
             />
@@ -1006,7 +1031,7 @@ export default function DetailClass() {
                                 Total Harga
                             </p>
                             <p className='text-2xl'>
-                                {`${formatCurrency(form_order?.total_price, 'IDR')}`}
+                                {`${formatCurrency(class_data?.price, 'IDR')}`}
                             </p>
                         </div>
                     </div>
@@ -1055,7 +1080,7 @@ export default function DetailClass() {
 
                 <div className="mt-4">
                     <ul role="list" className="list-disc space-y-2 pl-4 text-sm">
-                    {class_data?.highlights?.map((highlight) => (
+                    {class_data?.promoteText?.map((highlight) => (
                         <li key={highlight} className="text-gray-400">
                         <span className="text-gray-600">{highlight}</span>
                         </li>
