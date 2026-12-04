@@ -103,7 +103,7 @@ export default function GraphAnalytics() {
           <DonutChart item="domicile" productId={selectedProduct} />
         </div>
         <div className="w-full xl:w-4/12 px-4">
-          <CardBarChart productId={selectedProduct} />
+          {/* <CardBarChart productId={selectedProduct} /> */}
         </div>
       </div>
 

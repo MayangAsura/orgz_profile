@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { StarIcon } from '@heroicons/react/20/solid'
 import Navbar from '../components/Navbars/AuthNavbar'
 import Modal from '../components/Modals/Modal'
@@ -422,6 +422,11 @@ const ORGZ_ID = process.env.REACT_APP_ORGZ_ID
 export default function DetailClass() {
     const location = useLocation()
     const id = useParams().id
+
+    const queries = useSearchParams()
+
+    const {order_id, result } = queries
+
     // const id = location.pathname.split("/")[2]
     const [class_data, setClassData] = useState([])
     const [order_data, setOrderData] = useState({})
@@ -455,6 +460,16 @@ export default function DetailClass() {
             setClassData(data)
             console.log(class_data)
         }
+
+        if(order_id && result == 200){
+            toast.success("Alhamdulillah, Pembayaran Anda terkonfirmasi berhasil!.")
+
+            setTimeout(() => {
+                navigate("/class/"+ id)
+
+            }, 2000);
+        }
+
         // if(modal_open)
         // console.log(modal_open)
         console.log('class_data', class_data, id, form_order.packet)
@@ -468,7 +483,7 @@ export default function DetailClass() {
         // const new_names = form_order.names.map([name,key] => )
         console.log(form_order.names.join(", "))
 
-    }, [id, class_data, form_order.names, form_order.packet, name])
+    }, [id, class_data, form_order.names, form_order.packet, name, order_id, result])
 
     const getProduct = async (id) => {
         try {
@@ -647,6 +662,8 @@ export default function DetailClass() {
                                         },
                                         onClose: function(){
                                         console.log('customer closed the popup without finishing the payment');
+
+                                        window.location.reload()
                                         // navigate('/order-history')
                                         }
                                     })

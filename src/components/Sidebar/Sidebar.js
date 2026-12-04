@@ -6,7 +6,7 @@ import {useSelector} from 'react-redux'
 import NotificationDropdown from "../../components/Dropdowns/NotificationDropdown.js";
 import UserDropdown from "../../components/Dropdowns/UserDropdown.js";
 import {MdLockReset, MdOutlineAccountCircle, MdOutlineAnalytics, MdOutlineAccountBalanceWallet, MdOutlineBrandingWatermark, MdOutlineSpaceDashboard} from 'react-icons/md'
-import {AiFillFileImage, AiFillProduct, AiFillProject} from 'react-icons/ai'
+import {AiFillFileImage, AiFillProduct, AiOutlineProduct, AiFillProject} from 'react-icons/ai'
 import {GrTransaction} from 'react-icons/gr'
 
 export default function Sidebar() {
@@ -136,7 +136,7 @@ export default function Sidebar() {
                 </Link>
               </li>
 
-              <li className="items-center">
+              {/* <li className="items-center">
                 <Link
                   className={
                     "flex flex-row text-xs uppercase py-3 font-bold block " +
@@ -145,7 +145,7 @@ export default function Sidebar() {
                       : "text-blueGray-700 hover:text-blueGray-500")
                   }
                   to="/admin/formal-programs"
-                >
+                > */}
                   {/* <i
                     className={
                       "fas fa-table mr-2 text-sm " +
@@ -154,11 +154,11 @@ export default function Sidebar() {
                         : "text-blueGray-300")
                     }
                   ></i>{" "} */}
-                  <AiFillProject className="mr-2" size="18px"/>
+                  {/* <AiFillProject className="mr-2" size="18px"/>
                   Formal Program
                 </Link>
-              </li>
-              <li className="items-center">
+              </li> */}
+              {/* <li className="items-center">
                 <Link
                   className={
                     "flex flex-row text-xs uppercase py-3 font-bold block " +
@@ -167,7 +167,7 @@ export default function Sidebar() {
                       : "text-blueGray-700 hover:text-blueGray-500")
                   }
                   to="/admin/galleries"
-                >
+                > */}
                   {/* <i
                     className={
                       "fas fa-table mr-2 text-sm " +
@@ -176,10 +176,10 @@ export default function Sidebar() {
                         : "text-blueGray-300")
                     }
                   ></i>{" "} */}
-                  <AiFillFileImage className="mr-2" size="18px"/>
+                  {/* <AiFillFileImage className="mr-2" size="18px"/>
                     Galleries
                 </Link>
-              </li>
+              </li> */}
               <li className="items-center">
                 <Link
                   className={
@@ -198,7 +198,7 @@ export default function Sidebar() {
                         : "text-blueGray-300")
                     }
                   ></i>{" "} */}
-                  <AiFillProduct className="mr-2" size="18px"/>
+                  <AiOutlineProduct className="mr-2" size="18px"/>
                   Produk
                 </Link>
               </li>
@@ -251,7 +251,7 @@ export default function Sidebar() {
                 <Link
                   className={
                     "flex flex-row text-xs uppercase py-3 font-bold block " +
-                    (window.location.href.indexOf("/admin/transactions") !== -1
+                    (window.location.href.indexOf("/admin/brandings") !== -1
                       ? "text-lightBlue-500 hover:text-lightBlue-600"
                       : "text-blueGray-700 hover:text-blueGray-500")
                   }

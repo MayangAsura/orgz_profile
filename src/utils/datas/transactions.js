@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 
 const ORGZ_ID = process.env.REACT_APP_ORGZ_ID
+const BASE_URL = process.env.REACT_APP_SERVER_MODE === 'development'? process.env.REACT_APP_DEV_URL : process.env.REACT_APP_PROD_URL
 
 let datas = []
 
@@ -27,6 +28,53 @@ if(orders && orders.length > 0){
 	// setError(true)
 	// setErrorMessage(error)
 	toast('Error retrive data from server.')
+}
+
+const deleteItem = async (id) => {
+	const { data: orgz_products, error } = await supabase
+																								.from('orgz_products')
+																								.update({'deleted_at': new Date().toDateString()})
+																								.eq('id', id)
+																								.eq('orgz_id', ORGZ_ID)
+																								.select()
+
+	if(orgz_products && orgz_products.length > 0){
+
+		toast.success('Berhasil, Berhasil menghapus produk')
+
+		window.location.reload()
+
+	}else{
+		// setError(true)
+		// setErrorMessage(error)
+		toast('Gagal, gagal menghapus data produk item.')
+	}
+
+}
+
+const handleCompleteTransaction = async (id) => {
+	const { data: orgz_products, error } = await supabase
+																								.from('orgz_orders')
+																								.update({
+																									'order_status': 'successed',
+																									'updated_at': new Date().toDateString()
+																								})
+																								.eq('id', id)
+																								.eq('orgz_id', ORGZ_ID)
+																								.select()
+
+	if(orgz_products && orgz_products.length > 0){
+
+		toast.success('Berhasil, Berhasil menghapus produk')
+
+		window.location.reload()
+
+	}else{
+		// setError(true)
+		// setErrorMessage(error)
+		toast('Gagal, gagal menghapus data produk item.')
+	}
+
 }
 
 export const data= {
@@ -111,5 +159,29 @@ export const data= {
 			datas['orgz_packets.code'] === "1p"
 				? "px-3 py-2 rounded rounded-lg bg-green-500"
 				: datas['orgz_packets.code'] === "2p"? "px-3 py-2 rounded rounded-sm bg-yellow-500": "px-3 py-2 rounded rounded-sm bg-blue-500",
+	},
+	Aksi: {
+		values: datas.map(product => product.id),
+		renderValue: (value) =>
+			<>
+			<div className="flex justify-center items-center gap-2">
+				<button type='button' className="flex items-center justify-center w-full px-2 py-2 mb-2 text-sm font-medium bg-blue-500 text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+						onClick={() => window.location.href = `${BASE_URL}/admin/transactions/detail/${value}`}
+					>
+						Detail
+				</button>
+				<button type='button' className="flex items-center justify-center w-full px-2 py-2 mb-2 text-sm font-medium bg-orange-500 text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+						onClick={() => handleCompleteTransaction(value)}
+					>
+						Tandai Selesai
+				</button>
+				<button type='button' className="flex items-center justify-center w-full px-2 py-2 mb-2 text-sm font-medium bg-red-500 text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+							onClick={() => deleteItem(value)}
+						>
+							Hapus
+				</button>
+
+			</div>
+			</>
 	}
 };

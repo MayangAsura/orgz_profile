@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 
 const ORGZ_ID = process.env.REACT_APP_ORGZ_ID
+const BASE_URL = process.env.REACT_APP_SERVER_MODE === 'development'? process.env.REACT_APP_DEV_URL : process.env.REACT_APP_PROD_URL
 
 let datas
 
@@ -30,7 +31,27 @@ let datas
 	}
 	const types = datas['type']
 
-	console.log('types', types)
+	const deleteItem = async (id) => {
+		const { data: orgz_products, error } = await supabase
+																									.from('orgz_products')
+																									.update({'deleted_at': new Date().toDateString()})
+																									.eq('id', id)
+																									.eq('orgz_id', ORGZ_ID)
+																									.select()
+
+		if(orgz_products && orgz_products.length > 0){
+
+			toast.success('Berhasil, Berhasil menghapus produk')
+
+			window.location.reload()
+
+		}else{
+			// setError(true)
+			// setErrorMessage(error)
+			toast('Gagal, gagal menghapus data produk item.')
+		}
+
+	}
 
  	export const data = {
 			Type: {
@@ -52,10 +73,10 @@ let datas
 			},
 			Slug: {
 				values: datas.map(product => '/' +product.slug),
-				classNames: (value) =>
-					typeof value === "string" && value.includes("john")
-						? "text-green-400 font-medium"
-						: "text-white",
+				// classNames: (value) =>
+				// 	typeof value === "string" && value.includes("john")
+				// 		? "text-green-400 font-medium"
+				// 		: "text-white",
 			},
 			// ToggleEventhumbnail: {
 			// 	values: datas.map(product => product.type),
@@ -65,8 +86,8 @@ let datas
 				renderValue: (value) => {
 					if (typeof value === "number") {
 						return (
-							<div className={`font-medium ${value > 8000 ? "text-green-400" : "text-red-400"}`}>
-								${value.toLocaleString()}
+							<div className={`font-medium ${value == 0 ? "text-green-400" : "text-red-400"}`}>
+								Rp{value.toLocaleString()}
 							</div>
 						);
 					}
@@ -75,6 +96,20 @@ let datas
 			},
 			Views: {
 				values: datas.map(product => product.views),
+				renderValue: (value) => {
+					return value > 10 ?
+							(
+								<div className='text-green-400'>
+									{value}
+								</div>
+							)
+							:
+							(
+								<div className='text-red-400'>
+								{value == "" ? 0 : value}
+								</div>
+							)
+				},
 				renderBoolean: (value) =>
 					value ? (
 						<CheckmarkOutline
@@ -125,6 +160,30 @@ let datas
 							height={"30px"}
 						/>
 					),
+			},
+			Aksi: {
+				values: datas.map(product => product.id || '-'),
+				renderValue: (value) =>
+					<>
+					<div className="flex justify-center items-center gap-2">
+						<button type='button' className="flex items-center justify-center w-full px-2 py-2 mb-2 text-sm font-medium bg-blue-500 text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+								onClick={() => window.location.href = `${BASE_URL}/admin/classes/detail/${value}`}
+							>
+								Detail
+						</button>
+						<button type='button' className="flex items-center justify-center w-full px-2 py-2 mb-2 text-sm font-medium bg-amber-400 text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+								onClick={() => window.location.href = `${BASE_URL}/admin/classes/edit/${value}`}
+							>
+								Edit
+						</button>
+						<button type='button' className="flex items-center justify-center w-full px-2 py-2 mb-2 text-sm font-medium bg-red-500 text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+									onClick={() => deleteItem(value)}
+								>
+									Hapus
+						</button>
+
+					</div>
+					</>
 			}
 
 			}
